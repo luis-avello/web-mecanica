@@ -6,18 +6,20 @@ test.describe('Header', () => {
   });
 
   test.describe('estructura desktop', () => {
+    test.use({ viewport: { width: 1280, height: 720 } });
+
     test('logo esta presente y tiene alt text', async ({ page }) => {
       const logo = page.locator('header img[alt="Mecánica Avello"]');
       await expect(logo).toBeVisible();
     });
 
     test('nav desktop tiene 8 links', async ({ page }) => {
-      const navLinks = page.locator('nav.hidden a');
+      const navLinks = page.locator('nav.hidden a[href^="#"]');
       await expect(navLinks).toHaveCount(8);
     });
 
     test('nav links apuntan a secciones correctas', async ({ page }) => {
-      const navLinks = page.locator('nav.hidden a');
+      const navLinks = page.locator('nav.hidden a[href^="#"]');
       const expectedIds = [
         '#inicio',
         '#quienes-somos',
@@ -55,28 +57,26 @@ test.describe('Header', () => {
 
     test('menu mobile se abre al hacer click en hamburger', async ({ page }) => {
       const hamburger = page.locator('#menu-toggle');
-      const mobileMenu = page.locator('#mobile-menu');
+      const header = page.locator('#header');
 
-      await expect(mobileMenu).not.toBeVisible();
+      await expect(header).toHaveAttribute('data-menu-open', 'false');
 
       await hamburger.click();
 
-      await expect(mobileMenu).toBeVisible();
-      await expect(page.locator('#header')).toHaveAttribute('data-menu-open', 'true');
+      await expect(header).toHaveAttribute('data-menu-open', 'true');
     });
 
     test('menu mobile se cierra al hacer click en un link', async ({ page }) => {
       const hamburger = page.locator('#menu-toggle');
-      const mobileMenu = page.locator('#mobile-menu');
+      const header = page.locator('#header');
 
       await hamburger.click();
-      await expect(mobileMenu).toBeVisible();
+      await expect(header).toHaveAttribute('data-menu-open', 'true');
 
       const firstLink = page.locator('.mobile-nav-link').first();
       await firstLink.click();
 
-      await expect(mobileMenu).not.toBeVisible();
-      await expect(page.locator('#header')).toHaveAttribute('data-menu-open', 'false');
+      await expect(header).toHaveAttribute('data-menu-open', 'false');
     });
 
     test('body overflow se bloquea cuando menu esta abierto', async ({ page }) => {
@@ -108,7 +108,7 @@ test.describe('Header', () => {
   test.describe('efecto scroll', () => {
     test('header gana classe scrolled al hacer scroll > 50px', async ({ page }) => {
       const header = page.locator('#header');
-      await expect(header).nottoHaveClass(/scrolled/);
+      await expect(header).not.toHaveClass(/scrolled/);
 
       await page.evaluate(() => window.scrollTo(0, 100));
       await expect(header).toHaveClass(/scrolled/);

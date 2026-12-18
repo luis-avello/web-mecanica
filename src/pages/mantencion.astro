@@ -1,0 +1,519 @@
+---
+import siteData from '../content/site.json';
+import '../styles/global.css';
+
+const instagramHandle = siteData.instagram.replace('https://instagram.com/', '@');
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#0A0A0A" />
+    <title>Tarjeta de Mantenimiento | Mecánica Avello</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="max-w-6xl mx-auto px-6 pt-8 pb-2 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <img src="/assets/logo sin fondo.webp" alt="Mecánica Avello" width="2048" height="986" class="h-10 w-auto" />
+        <h1 class="text-xl md:text-2xl font-extrabold uppercase tracking-wide">Tarjeta de Mantenimiento</h1>
+      </div>
+      <a href="/" class="text-sm text-gray hover:text-white transition-colors whitespace-nowrap">← Volver al inicio</a>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-8 grid lg:grid-cols-2 gap-10 items-start">
+      <!-- Formulario -->
+      <section aria-label="Datos de la mantención">
+        <p class="text-sm text-gray mb-6">
+          Herramienta interna del taller. Completa los datos de la mantención realizada y descarga la
+          tarjeta en PDF o imagen para entregarla al cliente.
+        </p>
+
+        <form id="form-mantencion" novalidate class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="f-fecha" class="block text-sm font-semibold mb-1">Fecha *</label>
+              <input type="date" id="f-fecha" name="fecha" required
+                class="w-full rounded bg-black-lighter border border-white/10 px-3 py-2 text-white focus:outline-none focus:border-red" />
+              <p class="campo-error" id="e-fecha" role="alert" hidden></p>
+            </div>
+            <div>
+              <label for="f-patente" class="block text-sm font-semibold mb-1">Patente *</label>
+              <input type="text" id="f-patente" name="patente" required placeholder="Ej: ABCD-123" maxlength="8"
+                class="w-full rounded bg-black-lighter border border-white/10 px-3 py-2 text-white uppercase focus:outline-none focus:border-red" />
+              <p class="campo-error" id="e-patente" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label for="f-marca" class="block text-sm font-semibold mb-1">Marca *</label>
+              <input type="text" id="f-marca" name="marca" required placeholder="Ej: Toyota"
+                class="w-full rounded bg-black-lighter border border-white/10 px-3 py-2 text-white focus:outline-none focus:border-red" />
+              <p class="campo-error" id="e-marca" role="alert" hidden></p>
+            </div>
+            <div>
+              <label for="f-modelo" class="block text-sm font-semibold mb-1">Modelo *</label>
+              <input type="text" id="f-modelo" name="modelo" required placeholder="Ej: Hilux"
+                class="w-full rounded bg-black-lighter border border-white/10 px-3 py-2 text-white focus:outline-none focus:border-red" />
+              <p class="campo-error" id="e-modelo" role="alert" hidden></p>
+            </div>
+            <div>
+              <label for="f-anio" class="block text-sm font-semibold mb-1">Año *</label>
+              <input type="number" id="f-anio" name="anio" required min="1950" max="2027" placeholder="Ej: 2020"
+                class="w-full rounded bg-black-lighter border border-white/10 px-3 py-2 text-white focus:outline-none focus:border-red" />
+              <p class="campo-error" id="e-anio" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="f-km-actual" class="block text-sm font-semibold mb-1">Kilometraje actual *</label>
+              <input type="number" id="f-km-actual" name="kmActual" required min="0" step="1" placeholder="Ej: 45000"
+                class="w-full rounded bg-black-lighter border border-white/10 px-3 py-2 text-white focus:outline-none focus:border-red" />
+              <p class="campo-error" id="e-km-actual" role="alert" hidden></p>
+            </div>
+            <div>
+              <label for="f-km-proxima" class="block text-sm font-semibold mb-1">Próxima revisión (km) *</label>
+              <input type="number" id="f-km-proxima" name="kmProxima" required min="0" step="1" placeholder="Ej: 50000"
+                class="w-full rounded bg-black-lighter border border-white/10 px-3 py-2 text-white focus:outline-none focus:border-red" />
+              <p class="campo-error" id="e-km-proxima" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="f-viscosidad" class="block text-sm font-semibold mb-1">Viscosidad aceite motor *</label>
+              <input type="text" id="f-viscosidad" name="viscosidad" required list="viscosidades" placeholder="Ej: 15W-40"
+                class="w-full rounded bg-black-lighter border border-white/10 px-3 py-2 text-white focus:outline-none focus:border-red" />
+              <datalist id="viscosidades">
+                <option value="0W-20"></option>
+                <option value="5W-30"></option>
+                <option value="5W-40"></option>
+                <option value="10W-30"></option>
+                <option value="10W-40"></option>
+                <option value="15W-40"></option>
+                <option value="20W-50"></option>
+              </datalist>
+              <p class="campo-error" id="e-viscosidad" role="alert" hidden></p>
+            </div>
+            <div>
+              <label for="f-tipo-aceite" class="block text-sm font-semibold mb-1">Tipo de aceite utilizado *</label>
+              <select id="f-tipo-aceite" name="tipoAceite" required
+                class="w-full rounded bg-black-lighter border border-white/10 px-3 py-2 text-white focus:outline-none focus:border-red">
+                <option value="">Selecciona…</option>
+                <option value="Mineral">Mineral</option>
+                <option value="Semisintético">Semisintético</option>
+                <option value="Sintético">Sintético</option>
+              </select>
+              <p class="campo-error" id="e-tipo-aceite" role="alert" hidden></p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" id="btn-pdf"
+              class="rounded bg-red hover:bg-red-hover text-white font-bold px-5 py-2.5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+              Descargar PDF
+            </button>
+            <button type="button" id="btn-png"
+              class="rounded bg-white/10 hover:bg-white/20 text-white font-bold px-5 py-2.5 transition-colors disabled:opacity-50 disabled:cursor-not-allowed">
+              Descargar PNG
+            </button>
+          </div>
+          <p id="estado" class="text-sm text-gray" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <!-- Vista previa de la tarjeta -->
+      <section aria-label="Vista previa de la tarjeta">
+        <h2 class="text-sm font-semibold uppercase tracking-wide text-gray mb-3">Vista previa</h2>
+        <div class="overflow-x-auto rounded bg-black-lighter p-4">
+          <div id="tarjeta" class="tarjeta">
+            <div class="tarjeta-borde"></div>
+            <div class="tarjeta-cabecera">
+              <img id="logo-tarjeta" src="/assets/logo sin fondo.png" alt="Mecánica Avello" width="2048" height="986" />
+              <p class="tarjeta-titulo">Tarjeta de Mantenimiento</p>
+              <div class="tarjeta-linea"></div>
+            </div>
+            <div class="tarjeta-campos">
+              <div class="campo-fila">
+                <div class="campo">
+                  <span class="campo-label">Fecha</span>
+                  <span class="campo-valor" id="pv-fecha">—</span>
+                </div>
+                <div class="campo">
+                  <span class="campo-label">Patente</span>
+                  <span class="campo-valor" id="pv-patente">—</span>
+                </div>
+              </div>
+              <div class="campo-fila">
+                <div class="campo campo-ancha">
+                  <span class="campo-label">Vehículo — Marca / Modelo / Año</span>
+                  <span class="campo-valor" id="pv-vehiculo">—</span>
+                </div>
+              </div>
+              <div class="campo-fila">
+                <div class="campo">
+                  <span class="campo-label">Kilometraje actual</span>
+                  <span class="campo-valor" id="pv-km-actual">—</span>
+                </div>
+                <div class="campo">
+                  <span class="campo-label">Próxima revisión</span>
+                  <span class="campo-valor" id="pv-km-proxima">—</span>
+                </div>
+              </div>
+              <div class="campo-fila">
+                <div class="campo">
+                  <span class="campo-label">Viscosidad aceite motor</span>
+                  <span class="campo-valor" id="pv-viscosidad">—</span>
+                </div>
+                <div class="campo">
+                  <span class="campo-label">Tipo de aceite</span>
+                  <span class="campo-valor" id="pv-tipo-aceite">—</span>
+                </div>
+              </div>
+            </div>
+            <div class="tarjeta-pie">
+              <p class="pie-nombre">{siteData.name}</p>
+              <p class="pie-dato">{siteData.address}</p>
+              <p class="pie-dato">WhatsApp: {siteData.phone}</p>
+              <p class="pie-dato">Instagram: {instagramHandle} · Email: {siteData.email}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <style>
+      .campo-error {
+        color: #FF6B6B;
+        font-size: 0.8rem;
+        margin-top: 0.25rem;
+      }
+
+      /* Plantilla de la tarjeta: CSS plano (px y colores hex) para captura confiable */
+      .tarjeta {
+        width: 559px;
+        min-height: 794px;
+        background: #FFFFFF;
+        color: #0A0A0A;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        display: flex;
+        flex-direction: column;
+        box-sizing: border-box;
+      }
+
+      .tarjeta *,
+      .tarjeta *::before,
+      .tarjeta *::after {
+        box-sizing: border-box;
+      }
+
+      .tarjeta-borde {
+        height: 10px;
+        background: #E31E24;
+        flex-shrink: 0;
+      }
+
+      .tarjeta-cabecera {
+        text-align: center;
+        padding: 30px 36px 14px;
+        flex-shrink: 0;
+      }
+
+      .tarjeta-cabecera img {
+        height: 64px;
+        width: auto;
+      }
+
+      .tarjeta-titulo {
+        font-size: 19px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #0A0A0A;
+        margin-top: 16px;
+      }
+
+      .tarjeta-linea {
+        width: 64px;
+        height: 3px;
+        background: #E31E24;
+        margin: 10px auto 0;
+      }
+
+      .tarjeta-campos {
+        flex: 1;
+        padding: 20px 36px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .campo-fila {
+        display: flex;
+        gap: 14px;
+      }
+
+      .campo {
+        flex: 1;
+        background: #F6F6F6;
+        border: 1px solid #E8E8E8;
+        border-radius: 8px;
+        padding: 10px 14px;
+      }
+
+      .campo-ancha {
+        flex: 1;
+      }
+
+      .campo-label {
+        display: block;
+        font-size: 9px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.09em;
+        color: #777777;
+        margin-bottom: 4px;
+      }
+
+      .campo-valor {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        color: #0A0A0A;
+        word-break: break-word;
+      }
+
+      .tarjeta-pie {
+        background: #0A0A0A;
+        color: #FFFFFF;
+        text-align: center;
+        padding: 22px 36px;
+        flex-shrink: 0;
+        border-top: 4px solid #E31E24;
+      }
+
+      .pie-nombre {
+        font-size: 15px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 8px;
+      }
+
+      .pie-dato {
+        font-size: 10.5px;
+        color: #CCCCCC;
+        line-height: 1.6;
+      }
+    </style>
+
+    <script client:load>
+      (function () {
+        var PATENTE_RE = /^[A-Z]{2,4}-?\d{2,3}$/;
+        var currentYear = new Date().getFullYear();
+
+        // Astro 7 no bundlea scripts: las librerías se cargan bajo demanda
+        // desde CDN con versiones fijadas (solo al pulsar "Descargar").
+        var CDN_H2C = 'https://cdn.jsdelivr.net/npm/html2canvas-pro@2.6.7/+esm';
+        var CDN_JSPDF = 'https://cdn.jsdelivr.net/npm/jspdf@4.2.1/+esm';
+
+        var form = document.getElementById('form-mantencion');
+        var card = document.getElementById('tarjeta');
+        var logo = document.getElementById('logo-tarjeta');
+        var btnPdf = document.getElementById('btn-pdf');
+        var btnPng = document.getElementById('btn-png');
+        var estado = document.getElementById('estado');
+
+        var validators = [
+          { id: 'f-fecha', err: 'e-fecha', msg: 'La fecha es obligatoria', test: function (v) { return v !== ''; } },
+          { id: 'f-patente', err: 'e-patente', msg: 'Patente inválida (ej: ABC-123 o ABCD-123)', test: function (v) { return PATENTE_RE.test(v); } },
+          { id: 'f-marca', err: 'e-marca', msg: 'La marca es obligatoria', test: function (v) { return v !== ''; } },
+          { id: 'f-modelo', err: 'e-modelo', msg: 'El modelo es obligatorio', test: function (v) { return v !== ''; } },
+          {
+            id: 'f-anio', err: 'e-anio',
+            msg: 'Año inválido (entre 1950 y ' + (currentYear + 1) + ')',
+            test: function (v) {
+              if (v === '') return false;
+              var n = Number(v);
+              return Number.isInteger(n) && n >= 1950 && n <= currentYear + 1;
+            }
+          },
+          {
+            id: 'f-km-actual', err: 'e-km-actual',
+            msg: 'Kilometraje inválido (número positivo)',
+            test: function (v) { return v !== '' && !isNaN(Number(v)) && Number(v) >= 0; }
+          },
+          {
+            id: 'f-km-proxima', err: 'e-km-proxima',
+            msg: 'Kilometraje inválido (número positivo)',
+            test: function (v) { return v !== '' && !isNaN(Number(v)) && Number(v) >= 0; }
+          },
+          { id: 'f-viscosidad', err: 'e-viscosidad', msg: 'La viscosidad es obligatoria', test: function (v) { return v !== ''; } },
+          { id: 'f-tipo-aceite', err: 'e-tipo-aceite', msg: 'Selecciona el tipo de aceite', test: function (v) { return v !== ''; } }
+        ];
+
+        function getValue(id) {
+          return document.getElementById(id).value.trim();
+        }
+
+        function setError(errId, msg) {
+          var el = document.getElementById(errId);
+          if (msg) {
+            el.textContent = msg;
+            el.hidden = false;
+          } else {
+            el.textContent = '';
+            el.hidden = true;
+          }
+        }
+
+        function validateAll() {
+          var firstInvalid = null;
+          var valid = true;
+          for (var i = 0; i < validators.length; i++) {
+            var v = validators[i];
+            var value = getValue(v.id);
+            if (!v.test(value)) {
+              setError(v.err, v.msg);
+              if (!firstInvalid) firstInvalid = document.getElementById(v.id);
+              valid = false;
+            } else {
+              setError(v.err, '');
+            }
+          }
+          if (firstInvalid) firstInvalid.focus();
+          return valid;
+        }
+
+        function formatDate(iso) {
+          if (!iso) return '—';
+          var parts = iso.split('-');
+          if (parts.length !== 3) return iso;
+          return parts[2] + '/' + parts[1] + '/' + parts[0];
+        }
+
+        function setPreview(pvId, text) {
+          document.getElementById(pvId).textContent = text || '—';
+        }
+
+        function updatePreview() {
+          var fecha = getValue('f-fecha');
+          var patente = getValue('f-patente');
+          var marca = getValue('f-marca');
+          var modelo = getValue('f-modelo');
+          var anio = getValue('f-anio');
+          var kmActual = getValue('f-km-actual');
+          var kmProxima = getValue('f-km-proxima');
+          var viscosidad = getValue('f-viscosidad');
+          var tipoAceite = getValue('f-tipo-aceite');
+
+          setPreview('pv-fecha', formatDate(fecha));
+          setPreview('pv-patente', patente);
+
+          var vehiculo = [marca, modelo, anio].filter(function (p) { return p !== ''; }).join(' ');
+          setPreview('pv-vehiculo', vehiculo);
+
+          setPreview('pv-km-actual', kmActual === '' ? '' : kmActual + ' km');
+          setPreview('pv-km-proxima', kmProxima === '' ? '' : kmProxima + ' km');
+          setPreview('pv-viscosidad', viscosidad);
+          setPreview('pv-tipo-aceite', tipoAceite);
+        }
+
+        function baseName() {
+          return 'mantencion-' + getValue('f-patente') + '-' + getValue('f-fecha');
+        }
+
+        async function loadHtml2canvas() {
+          var mod = await import(CDN_H2C);
+          return mod.default || mod.html2canvas;
+        }
+
+        async function loadJsPDF() {
+          var mod = await import(CDN_JSPDF);
+          return mod.jsPDF || (mod.default ? mod.default.jsPDF : null);
+        }
+
+        async function captureCard() {
+          if (document.fonts && document.fonts.ready) {
+            await document.fonts.ready;
+          }
+          if (logo && typeof logo.decode === 'function') {
+            try { await logo.decode(); } catch (e) { /* ya decodificada o no soportado */ }
+          }
+          var html2canvas = await loadHtml2canvas();
+          return html2canvas(card, { scale: 2, backgroundColor: '#FFFFFF', logging: false });
+        }
+
+        function setBusy(busy) {
+          btnPdf.disabled = busy;
+          btnPng.disabled = busy;
+        }
+
+        async function generate(kind) {
+          if (!validateAll()) {
+            estado.textContent = 'Corrige los campos marcados en rojo.';
+            return;
+          }
+          setBusy(true);
+          estado.textContent = 'Generando…';
+          try {
+            var canvas = await captureCard();
+            if (kind === 'png') {
+              var a = document.createElement('a');
+              a.href = canvas.toDataURL('image/png');
+              a.download = baseName() + '.png';
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+            } else {
+              var jsPDF = await loadJsPDF();
+              if (!jsPDF) {
+                throw new Error('No se pudo cargar jsPDF');
+              }
+              var doc = new jsPDF('p', 'mm', 'a5');
+              doc.addImage(canvas, 'PNG', 0, 0, 148, 210);
+              doc.save(baseName() + '.pdf');
+            }
+            estado.textContent = 'Tarjeta generada correctamente.';
+          } catch (err) {
+            estado.textContent = 'Error al generar la tarjeta: ' + (err && err.message ? err.message : String(err));
+          } finally {
+            setBusy(false);
+          }
+        }
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+        });
+
+        form.addEventListener('input', function (e) {
+          var target = e.target;
+          if (target.id === 'f-patente') {
+            target.value = target.value.toUpperCase();
+          }
+          updatePreview();
+          for (var i = 0; i < validators.length; i++) {
+            var v = validators[i];
+            if (v.id === target.id && v.test(getValue(v.id))) {
+              setError(v.err, '');
+            }
+          }
+        });
+
+        btnPdf.addEventListener('click', function () { generate('pdf'); });
+        btnPng.addEventListener('click', function () { generate('png'); });
+
+        updatePreview();
+      })();
+    </script>
+  </body>
+</html>

@@ -24,7 +24,9 @@ const { images = [], label = 'Foto', altPrefix = '' } = Astro.props;
   <div class="gallery-dots flex justify-center gap-2">
     {images.map((src, i) => (
       <button
-        class="w-2.5 h-2.5 rounded-full transition-all duration-300 bg-gray-dark hover:bg-gray"
+        class={i === 0
+          ? 'w-2.5 h-2.5 rounded-full transition-all duration-300 bg-red w-8'
+          : 'w-2.5 h-2.5 rounded-full transition-all duration-300 bg-gray-dark hover:bg-gray'}
         data-index={i}
         data-src={src}
         aria-label={label + ' ' + (i + 1)}

@@ -12,7 +12,7 @@ test.describe('Videos — Lazy Loading', () => {
   });
 
   test('main video muestra thumbnail de YouTube', async ({ page }) => {
-    const mainImg = page.locator('.video-lazy:first-child img');
+    const mainImg = page.locator('.video-lazy').first().locator('img');
     await expect(mainImg).toBeVisible();
     await expect(mainImg).toHaveAttribute('src', /i\.ytimg\.com\/vi\/yEa2v1Cbxd4/);
   });

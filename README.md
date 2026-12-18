@@ -1,36 +1,48 @@
 # Mecánica Avello SPA
 
-Single-page website for a mechanic workshop specializing in 4x4, SUV, and pickup trucks.
+Sitio web single-page para un taller mecánico especializado en vehículos 4x4, SUV y camionetas.
 
-**Live site**: https://mecanicaavello.cl (production server)
+**Sitio en producción**: https://mecanicaavello.cl
 
-## 🚀 Project Structure
+## 🚀 Estructura del proyecto
 
 ```text
 /
 ├── public/
-│   └── assets/              # Images (direct URL access)
-│       ├── logo sin fondo.webp  # + other logo files at root
-│       ├── inicio/
-│       ├── quienes-somos/
-│       ├── servicios/
-│       ├── productos/
-│       ├── proyectos/
-│       └── ubicacion/
+│   ├── assets/                  # Imágenes (acceso directo por URL)
+│   │   ├── logo sin fondo.webp  # + otros archivos de logo en la raíz
+│   │   ├── inicio/
+│   │   ├── quienes-somos/
+│   │   ├── servicios/
+│   │   ├── productos/
+│   │   ├── proyectos/
+│   │   └── ubicacion/
+│   ├── favicon.ico
+│   ├── favicon.svg
+│   ├── og-image.jpg             # Imagen para redes sociales (Open Graph)
+│   └── robots.txt
+├── scripts/
+│   └── validate-content.mjs     # Validador de JSON e imágenes referenciadas
 ├── src/
-│   ├── components/          # Astro components
+│   ├── components/              # Componentes Astro
 │   │   ├── Header.astro
 │   │   ├── Footer.astro
 │   │   ├── Hero.astro
 │   │   ├── Section.astro
-│   │   ├── About.astro
-│   │   ├── Services.astro
-│   │   ├── Products.astro
+│   │   ├── About.astro          # Quiénes Somos (usa Gallery)
+│   │   ├── CardGrid.astro       # Grilla reutilizable para servicios y productos
+│   │   ├── Gallery.astro        # Carrusel de imágenes con swipe (About, Projects)
 │   │   ├── Projects.astro
-│   │   ├── Videos.astro
+│   │   ├── Videos.astro         # Videos de YouTube con lazy-load
 │   │   ├── Location.astro
-│   │   └── Contact.astro
-│   ├── content/             # Externalized content (JSON)
+│   │   ├── Contact.astro
+│   │   └── icons/               # Iconos como componentes Astro
+│   │       ├── IconInstagram.astro
+│   │       ├── IconMail.astro
+│   │       ├── IconPhone.astro
+│   │       ├── IconPlay.astro
+│   │       └── IconWhatsApp.astro
+│   ├── content/                 # Contenido externalizado (JSON)
 │   │   ├── site.json
 │   │   ├── about.json
 │   │   ├── services.json
@@ -41,60 +53,86 @@ Single-page website for a mechanic workshop specializing in 4x4, SUV, and pickup
 │   │   └── index.astro
 │   └── styles/
 │       └── global.css
+├── tests/
+│   ├── content.test.mjs         # Tests de contenido (node:test)
+│   └── e2e/                     # Tests end-to-end (Playwright)
+│       ├── carousel.spec.ts
+│       ├── header.spec.ts
+│       ├── seo.spec.ts
+│       └── videos.spec.ts
+├── openspec/                    # OpenSpec (workflow spec-driven)
 └── package.json
 ```
 
-## 🧞 Commands
+## 🧞 Comandos
 
-All commands are run from the root of the project:
+Todos los comandos se ejecutan desde la raíz del proyecto:
 
-| Command                  | Action                                      |
-| ------------------------ | ------------------------------------------- |
-| `npm install`            | Installs dependencies                       |
-| `astro dev --background` | Starts local dev server at `localhost:4321` |
-| `astro dev status`       | Check if dev server is running              |
-| `astro dev logs`         | View dev server logs                        |
-| `astro dev stop`         | Stop dev server                             |
-| `npm run build`          | Build production site to `./dist/`          |
-| `npm run preview`        | Preview build locally                       |
+| Comando                  | Acción                                       |
+| ------------------------ | -------------------------------------------- |
+| `npm install`            | Instala las dependencias                     |
+| `astro dev --background` | Inicia el dev server en `localhost:4321`     |
+| `astro dev status`       | Verifica si el dev server está corriendo     |
+| `astro dev logs`         | Muestra los logs del dev server              |
+| `astro dev stop`         | Detiene el dev server                        |
+| `npm run build`          | Construye el sitio de producción en `./dist/`|
+| `npm run preview`        | Previsualiza el build localmente             |
+| `npm test`               | Corre los tests de contenido (node:test)     |
+| `npm run test:content`   | Valida JSONs de contenido e imágenes         |
+| `npm run test:e2e`       | Corre los tests e2e (Playwright)             |
+| `npm run test:e2e:ui`    | Corre los tests e2e con la UI de Playwright  |
+| `npm run test:e2e:headed`| Corre los tests e2e con navegador visible    |
 
-## 📝 Content Management
+## 📝 Gestión de contenido
 
-### Update site info
+Todo el contenido editable vive en `src/content/` como archivos JSON. Las imágenes se referencian con rutas absolutas tipo `/assets/...` (carpeta `public/assets/`).
 
-Edit `src/content/site.json` — phone, social links, address.
+### Información del sitio
 
-### Update "Quiénes Somos"
+Edita `src/content/site.json` — teléfono, WhatsApp, Instagram, email, YouTube, dirección, `mapsUrl` y `agendaGestioncar` (link de agendamiento en Gestióncar).
 
-Edit `src/content/about.json` — `title`, `paragraphs`, `galleryImages`. Images are in `public/assets/quienes-somos/`.
+### Actualizar "Quiénes Somos"
 
-### Update Services
+Edita `src/content/about.json` — `title`, `paragraphs` y `galleryImages`. Las imágenes están en `public/assets/quienes-somos/`.
 
-Edit `src/content/services.json` — add/edit services with name, image path, icon path.
+### Actualizar Servicios y Productos
 
-### Update Products
+Edita `src/content/services.json` y `src/content/products.json` — cada ítem tiene `name`, `image` e `icon`. Ambos se renderizan con el componente `CardGrid`.
 
-Edit `src/content/products.json` — add/edit products with name, image path, icon path.
+### Actualizar Proyectos
 
-### Update Projects
+Edita `src/content/projects.json` — `projects` (nombre + `icon`) y `galleryImages` (carrusel). Las imágenes están en `public/assets/proyectos/`.
 
-Edit `src/content/projects.json` — add/edit projects with name and image path.
+### Actualizar Videos
 
-### Update Videos
+Edita `src/content/videos.json` — cada video tiene `title` y `embedId` (ID del video de YouTube). Los IDs ya están cargados con los videos reales del canal.
 
-Edit `src/content/videos.json` — update `embedId` with actual YouTube video IDs.
+## 🎨 Diseño y stack
 
-## 🎨 Design
+- **Framework**: Astro v7.1.6 + Tailwind CSS v4 (vía `@tailwindcss/vite`)
+- **Integraciones**: `@astrojs/sitemap` (sitemap generado en el build), `@vercel/analytics`, `@vercel/speed-insights`
+- **Tipografía**: `@tailwindcss/typography`
+- **Tests**: `node:test` (contenido) + Playwright (e2e)
+- **Node**: se requiere `>= 22.12.0`
+- **Tema**: Dark (#0A0A0A fondo, #E31E24 acento rojo, texto blanco)
+- **Secciones**: inicio, quienes-somos, servicios, productos, proyectos, videos, ubicación, contacto
 
-- **Framework**: Astro v7.1.6 + Tailwind CSS v4
-- **Theme**: Dark (#0A0A0A background, #E31E24 red accent, white text)
-- **Sections**: inicio, quienes-somos, servicios, productos, proyectos, videos, ubicación, contacto
-- **Analytics**: @vercel/analytics + @vercel/speed-insights
+## 🧪 Testing
 
-## ⚠️ Important Notes
+Tres niveles de verificación:
 
-- **No template literals** in `<script client:load>` — use string concatenation (`'text ' + var`)
-- **Wrap all `client:load` scripts in an IIFE** to avoid global scope collisions between components
-- **Mobile menu** is outside `<header>` with `z-[9999]` and uses `data-menu-open` attribute
-- **Swipe gestures** use mousedown/mouseup + touchstart/touchend with window listeners
-- **Image assets** go in `public/assets/` for direct URL access (not `src/assets/`)
+1. **Tests de contenido** (`npm test`) — validan la estructura de los JSON en `src/content/` y que las imágenes referenciadas existan en `public/assets/`.
+2. **Validador** (`npm run test:content`) — script en `scripts/validate-content.mjs` que revisa campos requeridos y rutas de assets, reportando errores y advertencias.
+3. **Tests e2e** (`npm run test:e2e`) — Playwright cubre carrusel (swipe/dots), header (menú móvil), SEO y sección de videos. Requieren el dev server o el build en marcha.
+
+## 📋 OpenSpec
+
+El proyecto usa OpenSpec para el workflow spec-driven: cambios planificados en `openspec/changes/` y specs vigentes en `openspec/specs/`. La configuración está en `openspec/config.yaml` y los artefactos se escriben en español.
+
+## ⚠️ Notas importantes
+
+- **Sin template literals** (`${}`) en `<script client:load>` — Astro los interpreta como expresiones; usar concatenación (`'texto ' + variable`)
+- **Envolver todos los scripts `client:load` en una IIFE** para evitar colisiones de scope global entre componentes
+- **El menú móvil** va fuera de `<header>`, con `z-[9999]` y usa el atributo `data-menu-open`
+- **Gestos de swipe** usan mousedown/mouseup + touchstart/touchend, con listeners de `mouseup`/`touchend` en `window`
+- **Las imágenes van en `public/assets/`** para acceso directo por URL (no en `src/assets/`)
